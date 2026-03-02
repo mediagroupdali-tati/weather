@@ -4,6 +4,7 @@ const path = require('path');
 
 const app = express();
 const PORT = process.env.PORT || 3001;
+const BASE = '/weather';
 
 // Middleware
 app.use(express.json());
@@ -12,7 +13,7 @@ app.use(session({
   secret: 'weather-mexico-secret-key',
   resave: false,
   saveUninitialized: false,
-  cookie: { maxAge: 24 * 60 * 60 * 1000 }
+  cookie: { maxAge: 24 * 60 * 60 * 1000, path: BASE }
 }));
 
 // Users
@@ -25,37 +26,40 @@ const requireAuth = (req, res, next) => {
   if (req.session.user) {
     next();
   } else {
-    res.redirect('/login');
+    res.redirect(BASE + '/login');
   }
 };
 
 // Routes
-app.get('/login', (req, res) => {
-  if (req.session.user) return res.redirect('/');
+app.get(BASE + '/login', (req, res) => {
+  if (req.session.user) return res.redirect(BASE);
   res.sendFile(path.join(__dirname, 'public', 'login.html'));
 });
 
-app.post('/login', (req, res) => {
+app.post(BASE + '/login', (req, res) => {
   const { username, password } = req.body;
   if (users[username] && users[username] === password) {
     req.session.user = username;
-    res.redirect('/');
+    res.redirect(BASE);
   } else {
-    res.redirect('/login?error=1');
+    res.redirect(BASE + '/login?error=1');
   }
 });
 
-app.get('/logout', (req, res) => {
+app.get(BASE + '/logout', (req, res) => {
   req.session.destroy();
-  res.redirect('/login');
+  res.redirect(BASE + '/login');
 });
 
-app.get('/', requireAuth, (req, res) => {
+app.get(BASE, requireAuth, (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 
-app.use(express.static(path.join(__dirname, 'public')));
+app.use(BASE, express.static(path.join(__dirname, 'public')));
+
+// Redirect root to /weather
+app.get('/', (req, res) => res.redirect(BASE));
 
 app.listen(PORT, () => {
-  console.log(`🌤️ Weather Mexico running on port ${PORT}`);
+  console.log('🌤️ Weather Mexico running on port ' + PORT);
 });
