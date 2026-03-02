@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Clima México</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .login-box {
+      background: rgba(255,255,255,0.95);
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+      width: 100%;
+      max-width: 400px;
+    }
+    h1 { text-align: center; color: #1e3c72; margin-bottom: 10px; }
+    .subtitle { text-align: center; color: #666; margin-bottom: 30px; }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; margin-bottom: 8px; color: #333; font-weight: 500; }
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      font-size: 16px;
+      transition: border-color 0.3s;
+    }
+    input:focus { outline: none; border-color: #2a5298; }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    button:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(30,60,114,0.4); }
+    .error { background: #ffe0e0; color: #c00; padding: 10px; border-radius: 8px; margin-bottom: 20px; text-align: center; }
+    .weather-icon { font-size: 60px; text-align: center; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <div class="login-box">
+    <div class="weather-icon">🌤️</div>
+    <h1>Clima México</h1>
+    <p class="subtitle">Inicia sesión para continuar</p>
+    <div class="error" id="error" style="display:none">Usuario o contraseña incorrectos</div>
+    <form method="POST" action="/login">
+      <div class="form-group">
+        <label>Usuario</label>
+        <input type="text" name="username" required placeholder="Ingresa tu usuario">
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" name="password" required placeholder="Ingresa tu contraseña">
+      </div>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+  <script>
+    if (location.search.includes('error=1')) document.getElementById('error').style.display = 'block';
+  </script>
+</body>
+</html>
